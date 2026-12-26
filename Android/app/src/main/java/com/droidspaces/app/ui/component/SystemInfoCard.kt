@@ -41,6 +41,14 @@ fun SystemInfoCard(
         selinuxStatus = SystemInfoManager.refreshSELinuxStatus()
     }
 
+    val localizedSelinuxStatus = when (selinuxStatus) {
+        "Disabled" -> context.getString(R.string.selinux_status_disabled)
+        "Unknown" -> context.getString(R.string.selinux_status_unknown)
+        "Enforcing" -> context.getString(R.string.selinux_status_enforcing)
+        "Permissive" -> context.getString(R.string.selinux_status_permissive)
+        else -> selinuxStatus
+    }
+
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(20.dp),
@@ -64,7 +72,7 @@ fun SystemInfoCard(
             SystemInfoItem(
                 icon = Icons.Default.Security,
                 title = context.getString(R.string.selinux_status),
-                description = selinuxStatus
+                description = localizedSelinuxStatus
             )
 
             // 3. Android Version

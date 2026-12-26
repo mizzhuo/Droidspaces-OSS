@@ -453,7 +453,7 @@ private fun CodeBox(
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(guideUrl))
                             context.startActivity(intent)
                         } catch (e: Exception) {
-                            Toast.makeText(context, "Failed to open link", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.failed_to_open_link), Toast.LENGTH_SHORT).show()
                         }
                     },
                     modifier = Modifier.padding(end = 8.dp)

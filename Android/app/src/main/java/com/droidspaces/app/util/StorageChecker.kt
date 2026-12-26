@@ -1,5 +1,7 @@
 package com.droidspaces.app.util
 
+import android.content.Context
+import com.droidspaces.app.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -68,7 +70,7 @@ object StorageChecker {
      * [unprivileged] also asks whether that container's root could walk to a rootfs
      * directory there. An image is mounted under the workspace, so it does not matter to one.
      */
-    suspend fun probe(path: String, unprivileged: Boolean = false): StorageTarget = withContext(Dispatchers.IO) {
+    suspend fun probe(path: String, unprivileged: Boolean = false, context: Context? = null): StorageTarget = withContext(Dispatchers.IO) {
         val target = path.trim().trimEnd('/').ifEmpty { "/" }
 
         // Resolve symlinks and read the mount table in one root round-trip. The marker
@@ -80,7 +82,7 @@ object StorageChecker {
         if (!result.isSuccess || result.out.isEmpty()) {
             return@withContext StorageTarget(
                 target, "unknown", StorageSupport.UNUSABLE,
-                "Could not read the mount table for this path."
+                context?.getString(R.string.storage_mount_table_unreadable) ?: "Could not read the mount table for this path."
             )
         }
 
@@ -93,20 +95,21 @@ object StorageChecker {
         val mount = longestMountPrefix(probePath, result.out)
             ?: return@withContext StorageTarget(
                 target, "unknown", StorageSupport.UNUSABLE,
-                "No filesystem is mounted at this path."
+                context?.getString(R.string.storage_no_mount) ?: "No filesystem is mounted at this path."
             )
 
         val (fsType, options) = mount
         val free = getFreeSpaceGB(probePath)
 
-        val (support, reason) = classify(fsType, options)
+        val (support, reason) = classify(fsType, options, context)
         if (support == StorageSupport.FULL && unprivileged) {
             closedFolder(probePath)?.let {
                 return@withContext StorageTarget(
                     target, fsType, StorageSupport.IMAGE_ONLY,
-                    "The root of an unprivileged container is an ordinary user on this device and " +
-                        "cannot enter $it, so a rootfs directory cannot live here. A sparse image " +
-                        "works, because it is mounted elsewhere.",
+                    context?.getString(R.string.storage_unprivileged_rootfs, it)
+                        ?: "The root of an unprivileged container is an ordinary user on this device and " +
+                            "cannot enter $it, so a rootfs directory cannot live here. A sparse image " +
+                            "works, because it is mounted elsewhere.",
                     free
                 )
             }
@@ -138,32 +141,39 @@ object StorageChecker {
     // What the filesystem is beats how it happens to be mounted. sysfs is usually mounted
     // read-only, and telling someone to remount it invites them to try; naming it as a
     // kernel interface tells them the actual problem.
-    private fun classify(fsType: String, options: Set<String>): Pair<StorageSupport, String?> = when {
+    private fun classify(fsType: String, options: Set<String>, context: Context?): Pair<StorageSupport, String?> = when {
         // Called out separately from the rest of PSEUDO_FS because it is the one users
         // actually land on: root's /storage is an empty tmpfs, so browsing there looks
         // like a real destination right up until the container disappears on reboot.
         fsType == "tmpfs" ->
-            StorageSupport.UNUSABLE to
-                "This is an in-memory tmpfs, not a real volume, and anything written " +
-                "here is lost on reboot."
+            StorageSupport.UNUSABLE to (
+                context?.getString(R.string.storage_tmpfs)
+                    ?: "This is an in-memory tmpfs, not a real volume, and anything written here is lost on reboot."
+                )
 
         fsType in PSEUDO_FS ->
-            StorageSupport.UNUSABLE to
-                "'$fsType' is a kernel interface, not storage. Pick a real volume."
+            StorageSupport.UNUSABLE to (
+                context?.getString(R.string.storage_pseudo_fs, fsType)
+                    ?: "'$fsType' is a kernel interface, not storage. Pick a real volume."
+                )
 
         "ro" in options ->
-            StorageSupport.UNUSABLE to "This volume is mounted read-only."
+            StorageSupport.UNUSABLE to (
+                context?.getString(R.string.storage_read_only)
+                    ?: "This volume is mounted read-only."
+                )
 
         fsType in FAT_FS ->
-            StorageSupport.UNUSABLE to
-                "FAT32 cannot store a file larger than 4GB. Reformat the volume as " +
-                "ext4 or exFAT to use it."
+            StorageSupport.UNUSABLE to (
+                context?.getString(R.string.storage_fat_size)
+                    ?: "FAT32 cannot store a file larger than 4GB. Reformat the volume as ext4 or exFAT to use it."
+                )
 
         fsType !in POSIX_FS ->
-            StorageSupport.IMAGE_ONLY to
-                "'$fsType' does not support Linux ownership and permissions, so a rootfs " +
-                "directory cannot live here. A sparse image works, because it carries its " +
-                "own ext4 inside one file."
+            StorageSupport.IMAGE_ONLY to (
+                context?.getString(R.string.storage_non_posix, fsType)
+                    ?: "'$fsType' does not support Linux ownership and permissions, so a rootfs directory cannot live here. A sparse image works, because it carries its own ext4 inside one file."
+                )
 
         // A directory rootfs is pivot_root'ed into, so its binaries execute straight off
         // this mount. An image is mounted separately and does not inherit the flag.
@@ -171,9 +181,10 @@ object StorageChecker {
         // as its own devtmpfs, so device nodes never land on this filesystem, and Android
         // mounts /data itself nodev.
         "noexec" in options ->
-            StorageSupport.IMAGE_ONLY to
-                "This volume is mounted noexec, so binaries in a rootfs directory cannot " +
-                "run from it. A sparse image works, because it is mounted separately."
+            StorageSupport.IMAGE_ONLY to (
+                context?.getString(R.string.storage_noexec)
+                    ?: "This volume is mounted noexec, so binaries in a rootfs directory cannot run from it. A sparse image works, because it is mounted separately."
+                )
 
         else -> StorageSupport.FULL to null
     }

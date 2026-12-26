@@ -18,9 +18,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.droidspaces.app.R
 import com.droidspaces.app.ui.theme.ThemePalette
 
 /**
@@ -44,6 +46,7 @@ fun ColorPaletteSwatch(
     modifier: Modifier = Modifier,
     swatchSize: Float = 52f
 ) {
+    val paletteName = LocalContext.current.getString(palette.displayNameRes)
     val (primary, secondary, tertiary) = palette.swatch
         ?: if (isDarkTheme) listOf(palette.primaryDark, palette.secondaryDark, palette.tertiaryDark)
         else listOf(palette.primaryLight, palette.secondaryLight, palette.tertiaryLight)
@@ -63,7 +66,7 @@ fun ColorPaletteSwatch(
     Canvas(
         modifier = modifier
             .size(swatchSize.dp)
-            .semantics { contentDescription = palette.displayName }
+            .semantics { contentDescription = paletteName }
             .clickable(
                 interactionSource = interactionSource,
                 indication = ripple(bounded = false, radius = (swatchSize / 2 + 4).dp),

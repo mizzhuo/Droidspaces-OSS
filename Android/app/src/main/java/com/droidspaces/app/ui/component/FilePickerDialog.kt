@@ -93,7 +93,7 @@ private fun Modifier.lazyListVerticalScrollbar(
 fun FilePickerDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
-    title: String = "Select Host Path",
+    title: String = LocalContext.current.getString(R.string.select_host_path),
     showFiles: Boolean = true,
     allowRoot: Boolean = true
 ) {

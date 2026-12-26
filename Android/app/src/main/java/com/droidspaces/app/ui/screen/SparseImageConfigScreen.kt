@@ -62,7 +62,7 @@ fun SparseImageConfigScreen(
     // destination currently is, including the default one.
     LaunchedEffect(storageDir) {
         probing = true
-        target = StorageChecker.probe(storageDir ?: Constants.CONTAINERS_BASE_PATH, unprivileged)
+        target = StorageChecker.probe(storageDir ?: Constants.CONTAINERS_BASE_PATH, unprivileged, context)
         probing = false
         // A directory rootfs cannot live on a filesystem without the permission model.
         if (target?.support == StorageSupport.IMAGE_ONLY) useSparseImage = true

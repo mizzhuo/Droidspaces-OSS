@@ -5,6 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import com.droidspaces.app.R
 
 val AMOLED_BLACK = Color(0xFF000000)
 
@@ -31,7 +32,7 @@ val ColorScheme.onWarningContainer: Color
  * of the blended surfaces the others get, and its own [swatch] colours.
  */
 enum class ThemePalette(
-    val displayName: String,
+    val displayNameRes: Int,
     val primaryLight: Color,
     val secondaryLight: Color,
     val tertiaryLight: Color,
@@ -49,7 +50,7 @@ enum class ThemePalette(
     // The Material You scheme One UI built from a green wallpaper, seed #8CB496 in the
     // Tonal Spot style, read off the phone's system_* colour resources
     BROCCOLI(
-        displayName = "Broccoli",
+        displayNameRes = R.string.palette_broccoli,
         swatch = listOf(Color(0xFF35C278), Color(0xFF7AB98E), Color(0xFF2EBAD8)),
         fixedLight = lightColorScheme(
             primary = Color(0xFF2D6A45), onPrimary = Color(0xFFFFFFFF),
@@ -91,7 +92,7 @@ enum class ThemePalette(
     // The Material You scheme One UI built from a gold wallpaper, seed #CFA369 in the
     // Tonal Spot style, read off the phone's system_* colour resources
     SAND(
-        displayName = "Sand",
+        displayNameRes = R.string.palette_sand,
         swatch = listOf(Color(0xFFEA9A00), Color(0xFFD7A157), Color(0xFF8BB85D)),
         fixedLight = lightColorScheme(
             primary = Color(0xFF805611), onPrimary = Color(0xFFFFFFFF),
@@ -133,7 +134,7 @@ enum class ThemePalette(
     // One UI's default theme with no wallpaper palette applied, at the lowest contrast
     // level, read off the phone's system_* colour resources
     ONE_UI(
-        displayName = "One UI",
+        displayNameRes = R.string.palette_one_ui,
         swatch = listOf(Color(0xFF86A9FF), Color(0xFF96AAE4), Color(0xFFDB92DD)),
         fixedLight = lightColorScheme(
             primary = Color(0xFF2A4174), onPrimary = Color(0xFFFFFFFF),
@@ -177,7 +178,7 @@ enum class ThemePalette(
     // chroma, so the containers land on the GNOME tile blue; Tonal Spot would mute it into
     // a near copy of One UI.
     FEDORA(
-        displayName = "Fedora",
+        displayNameRes = R.string.palette_fedora,
         swatch = listOf(Color(0xFF75ADFF), Color(0xFF8CACE2), Color(0xFFD594E4)),
         fixedLight = lightColorScheme(
             primary = Color(0xFF005CAE), onPrimary = Color(0xFFFFFFFF),
@@ -217,7 +218,7 @@ enum class ThemePalette(
         ),
     ),
     CATPPUCCIN(
-        displayName = "Catppuccin",
+        displayNameRes = R.string.palette_catppuccin,
         primaryLight = Color(0xFF8AADF4),   // Blue
         secondaryLight = Color(0xFFB7BDF8), // Lavender
         tertiaryLight = Color(0xFFA6DA95),  // Green
@@ -226,7 +227,7 @@ enum class ThemePalette(
         tertiaryDark = Color(0xFFA6DA95)    // Green
     ),
     OCEAN(
-        displayName = "Ocean",
+        displayNameRes = R.string.palette_ocean,
         primaryLight = Color(0xFF0277BD),   // Deep Blue
         secondaryLight = Color(0xFF00ACC1), // Cyan
         tertiaryLight = Color(0xFF26A69A),  // Teal
@@ -235,7 +236,7 @@ enum class ThemePalette(
         tertiaryDark = Color(0xFF80CBC4)    // Light Teal
     ),
     FOREST(
-        displayName = "Forest",
+        displayNameRes = R.string.palette_forest,
         primaryLight = Color(0xFF2E7D32),   // Deep Green
         secondaryLight = Color(0xFF558B2F), // Olive Green
         tertiaryLight = Color(0xFF8D6E63),  // Brown
@@ -244,7 +245,7 @@ enum class ThemePalette(
         tertiaryDark = Color(0xFFBCAAA4)    // Light Brown
     ),
     SUNSET(
-        displayName = "Sunset",
+        displayNameRes = R.string.palette_sunset,
         primaryLight = Color(0xFFD84315),   // Deep Orange
         secondaryLight = Color(0xFFF4511E), // Orange-Red
         tertiaryLight = Color(0xFFFFB300),  // Amber
@@ -253,7 +254,7 @@ enum class ThemePalette(
         tertiaryDark = Color(0xFFFFD54F)    // Light Amber
     ),
     AMETHYST(
-        displayName = "Amethyst",
+        displayNameRes = R.string.palette_amethyst,
         primaryLight = Color(0xFF6A1B9A),   // Deep Purple
         secondaryLight = Color(0xFF8E24AA), // Purple
         tertiaryLight = Color(0xFFAD1457),  // Deep Pink
@@ -262,7 +263,7 @@ enum class ThemePalette(
         tertiaryDark = Color(0xFFF48FB1)    // Light Pink
     ),
     SAKURA(
-        displayName = "Sakura",
+        displayNameRes = R.string.palette_sakura,
         primaryLight = Color(0xFFD81B60),   // Pink
         secondaryLight = Color(0xFFEC407A), // Rose
         tertiaryLight = Color(0xFF7E57C2),  // Violet

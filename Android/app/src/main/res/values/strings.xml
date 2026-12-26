@@ -827,4 +827,36 @@
     <string name="upstream_max">Up to %1$d interfaces. Untick one to add another.</string>
     <string name="bind_path_separator">Paths cannot contain , or :</string>
     <string name="keep_editing">Keep editing</string>
+
+    <!-- UI strings used by the remaining Compose components -->
+    <string name="select_host_path">Select Host Path</string>
+    <string name="failed_to_open_link">Failed to open link</string>
+    <string name="terminal_back">Back</string>
+    <string name="terminal_new_tab">New tab</string>
+    <string name="terminal_close_tab">Close tab</string>
+    <string name="storage_mount_table_unreadable">Could not read the mount table for this path.</string>
+    <string name="storage_no_mount">No filesystem is mounted at this path.</string>
+    <string name="storage_unprivileged_rootfs">The root of an unprivileged container is an ordinary user on this device and cannot enter %1$s, so a rootfs directory cannot live here. A sparse image works, because it is mounted elsewhere.</string>
+    <string name="storage_tmpfs">This is an in-memory tmpfs, not a real volume, and anything written here is lost on reboot.</string>
+    <string name="storage_pseudo_fs">“%1$s” is a kernel interface, not storage. Pick a real volume.</string>
+    <string name="storage_read_only">This volume is mounted read-only.</string>
+    <string name="storage_fat_size">FAT32 cannot store a file larger than 4GB. Reformat the volume as ext4 or exFAT to use it.</string>
+    <string name="storage_non_posix">“%1$s” does not support Linux ownership and permissions, so a rootfs directory cannot live here. A sparse image works, because it carries its own ext4 inside one file.</string>
+    <string name="storage_noexec">This volume is mounted noexec, so binaries in a rootfs directory cannot run from it. A sparse image works, because it is mounted separately.</string>
+    <string name="palette_broccoli">Broccoli</string>
+    <string name="palette_sand">Sand</string>
+    <string name="palette_one_ui">One UI</string>
+    <string name="palette_fedora">Fedora</string>
+    <string name="palette_catppuccin">Catppuccin</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_forest">Forest</string>
+    <string name="palette_sunset">Sunset</string>
+    <string name="palette_amethyst">Amethyst</string>
+    <string name="palette_sakura">Sakura</string>
+
+    <!-- Host SELinux status values -->
+    <string name="selinux_status_disabled">Disabled</string>
+    <string name="selinux_status_unknown">Unknown</string>
+    <string name="selinux_status_enforcing">Enforcing</string>
+    <string name="selinux_status_permissive">Permissive</string>
 </resources>
